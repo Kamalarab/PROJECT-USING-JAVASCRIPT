@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital counter/</title>
+    
+  </head>
+  <style>
+    body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+  flex-direction: column;
+}
+.counter-container {
+  background-color: #fff;
+  box-shadow:0 4px 15px rgba (0,0,0,0.1);
+  min-width: 350px;
+  height: 200px;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 4.5rem;
+  font-weight: 300;
+  margin: 0 0  1.5rem 0;
+  color: #333333;
+  transition: color 0.3s ease;
+}
+
+.positive {
+  color: rgb(86, 189, 86);
+}
+.negative {
+  color: red;
+}
+.button-group {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+button {
+  cursor: pointer;
+  padding:0.75rem 1.25rem;
+  background-color: rgb(0, 0, 0);
+ 
+  color: #fff;
+  border-radius: 6px;
+  border: none;
+}
+#button-decrement{
+    color: #fff;
+    background-color:rgb(212, 147, 26);
+}
+
+#button-increment{
+    color: #fff;
+    background-color: rgb(61, 180, 61);
+}
+#btn-reset{
+color: #fff;
+background-color: rgb(221, 30, 30);
+
+}
+button:hover{
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+button:active{
+    transform: translateY(0);
+}
+
+
+
+
+  </style>
+  <body>
+    <div class="counter-container">
+      <div id="app"></div>
+    </div>
+    <script>
+      // TARGET THE CONTAINER IN OUR HTML
+      const appContainer=document.getElementById("app");
+
+      // INITIALIZE STATE VARIABLES
+      let counter = 0;
+      // CREATE AND CONFIGURE COUNTER DISPLAY ELEMENT
+      let counterDisplay =document.createElement("h1");
+      counterDisplay.innerText = "counter";
+      appContainer.appendChild(counterDisplay);
+
+      // CREATE A WRAPPER DIV ELEMENT
+      let buttonGroup =document.createElement("div");
+      buttonGroup.className = "button-group";
+      appContainer.appendChild(buttonGroup);
+
+      // CREATE A HELPER FUNCTION TO UPDATE DISPLAY COLOR
+      function updateDisplayColor() {
+        if (counter > 0) {
+          counterDisplay.className = "positive";
+        } else if (counter < 0) {
+          counterDisplay.className = "negative";
+        } else {
+          counterDisplay.className = "";
+        }
+      }
+      // CREATE  AND CONFIGURE INCREMENT BUTTON
+      let incrementButton = document.createElement("button");
+      incrementButton.id = "btn-increment";
+      incrementButton.innerText = "Increment";
+      buttonGroup.appendChild(incrementButton);
+      incrementButton.addEventListener("click", function () {
+        counter++;
+        counterDisplay.innerText = counter;
+        updateDisplayColor();
+      });
+      //   CREATE AND CONFIGURE DECREMENT BUTTON
+      let decrementButton = document.createElement("button");
+      decrementButton.id = "btn-decrement";
+      decrementButton.innerText = "decrement";
+      buttonGroup.appendChild(decrementButton);
+      decrementButton.addEventListener("click", function () {
+        counter--;
+        counterDisplay.innerText = counter;
+        updateDisplayColor();
+      });
+      // CREATE AND CONFIGURE RESET BUTTON
+      let resetButton = document.createElement("button");
+      resetButton.id = "btn-reset";
+      resetButton.innerText = "reset";
+      buttonGroup.appendChild(resetButton);
+      resetButton.addEventListener("click", function () {
+        counter = 0;
+        counterDisplay.innerText = counter;
+        updateDisplayColor();
+      });
+    </script>
+  </body>
+</html>
